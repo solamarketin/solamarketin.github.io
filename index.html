@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sola Digital · Маркетинг, который считается</title>
+<meta name="description" content="Студия маркетинга Sola Digital. Проверьте путь клиента от профиля до оплаты: 4 вопроса, около минуты.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sola Digital · Marketing that adds up">
+<meta property="og:description" content="Путь клиента от профиля до оплаты: проверка из 4 вопросов.">
+<meta name="theme-color" content="#F5F2EC">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234A1219'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F5F2EC'%3ES%3C/text%3E%3C/svg%3E">
+
+<!-- Шрифты Prata и Tenor Sans с европейского сервиса Bunny Fonts, без обращения к Google -->
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=prata:400|tenor-sans:400&display=swap">
+
+<style>
+:root{
+  --ivory:#F5F2EC;--paper:#FBF9F5;--black:#0F0F0F;--graphite:#1A1A1A;
+  --stone:#8C8680;--stone-dark:#6E6964;--muted:#C9BFB4;
+  --burgundy:#7A1F2B;--deep:#4A1219;
+  --serif:"Prata",Georgia,"Times New Roman",serif;
+  --sans:"Tenor Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pad:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--graphite);font-family:var(--sans);font-size:16px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.page{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.caps{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone-dark)}
+
+/* колонтитул */
+.masthead{display:flex;justify-content:space-between;align-items:baseline;padding:20px var(--pad) 13px;border-bottom:1px solid rgba(140,134,128,.45)}
+.logo{font-family:var(--serif);font-size:19px;color:var(--black)}
+.lang a{opacity:.5;padding:6px 2px}
+.lang a.on{opacity:1;color:var(--black)}
+
+/* первый экран */
+.hero{padding:22px var(--pad) 22px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1;color:var(--black);margin:12px 0 12px}
+.hero h1 em{font-style:normal;color:var(--burgundy)}
+.hero p{font-size:16px;max-width:340px}
+
+/* карточка проверки */
+.check{margin:0 var(--pad);background:var(--paper);border:1px solid rgba(140,134,128,.4);padding:18px 20px 20px}
+.check-top{display:flex;justify-content:space-between;gap:12px}
+.check h2{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.22;color:var(--black);margin:12px 0 6px}
+.check p{font-size:15px}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 20px;background:var(--deep);color:var(--ivory);font-size:15px;letter-spacing:.04em;margin-top:16px;text-align:left}
+.btn.ghost{background:transparent;color:var(--black);border:1px solid var(--graphite);margin-top:12px}
+
+/* схема пути */
+.path{display:flex;justify-content:space-between;position:relative;margin:16px 0 2px}
+.path:before{content:"";position:absolute;left:6px;right:6px;top:6px;height:1px;background:var(--stone)}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone-dark)}
+.node:first-child{align-items:flex-start}.node:last-child{align-items:flex-end}
+.node i{width:13px;height:13px;border-radius:50%;background:var(--paper);border:1px solid var(--stone);display:block}
+.node.now,.node.part,.node.no{color:var(--burgundy)}
+.node.now i,.node.no i{background:var(--burgundy)!important;border-color:var(--burgundy)}
+.node.yes i{background:var(--graphite)!important;border-color:var(--graphite)}
+.node.part i{border:2px solid var(--burgundy)}
+
+/* ссылки и почта */
+.block{padding:34px var(--pad) 0}
+.links{margin-top:6px}
+.links a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid rgba(140,134,128,.45)}
+.links a b{font-family:var(--serif);font-weight:400;font-size:23px;color:var(--black)}
+.links a .caps{text-align:right}
+.mail{display:inline-block;font-family:var(--serif);font-size:18px;color:var(--black);margin-top:12px;border-bottom:1px solid var(--burgundy);padding-bottom:3px;overflow-wrap:anywhere}
+
+/* подвал */
+.foot{margin-top:46px;background:var(--deep);color:var(--ivory);padding:36px var(--pad) 28px}
+.foot q{quotes:none;display:block;font-family:var(--serif);font-size:20px;line-height:1.4}
+.foot .caps{color:var(--muted);margin-top:28px;font-size:10px;letter-spacing:.16em}
+
+/* вопросы и результат */
+.stage{padding:26px var(--pad) 40px;flex:1;display:flex;flex-direction:column}
+.stage .path{margin:6px 0 0}
+.stage .node i{background:var(--ivory)}
+.q-count{margin-top:40px}
+.q-text{font-family:var(--serif);font-size:27px;line-height:1.25;color:var(--black);margin:14px 0 28px;min-height:170px}
+.opts{display:grid;gap:12px}
+.opt{min-height:58px;border:1px solid var(--graphite);font-size:16px;letter-spacing:.04em;text-align:left;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+.opt:active{background:var(--deep);color:var(--ivory);border-color:var(--deep)}
+.opt span{color:var(--stone-dark);font-size:13px}
+.back{margin-top:24px;align-self:flex-start;padding:8px 0}
+.r-title{font-family:var(--serif);font-size:29px;line-height:1.22;color:var(--black);margin:12px 0 24px}
+.r-title em{font-style:normal;color:var(--burgundy)}
+.weak{margin-top:28px;display:grid;gap:18px}
+.weak div{border-left:1px solid var(--burgundy);padding-left:14px}
+.weak div p{font-size:15px;margin-top:4px}
+.weak .caps{color:var(--burgundy)}
+.r-cta{margin-top:28px;font-size:16px}
+.note{font-size:12.5px;color:var(--stone-dark);margin-top:16px}
+.sendbox{margin-top:18px;border-top:1px solid var(--burgundy);padding-top:16px}
+.sendbox-lead{font-size:15px}
+.msg{font-family:var(--sans);font-size:14px;line-height:1.55;white-space:pre-wrap;background:var(--paper);border:1px solid rgba(140,134,128,.5);padding:14px 16px;margin-top:12px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;cursor:text}
+.sendbox .note{margin-top:10px}
+.plain{padding:28px var(--pad)}
+.plain a{display:block;margin-top:14px;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="page" id="app"></div>
+
+<noscript>
+  <div class="plain">
+    <p>Sola Digital. Маркетинг, который считается / Marketing that adds up.</p>
+    <a href="https://www.instagram.com/sola.digital/">Instagram</a>
+    <a href="mailto:solasmmarketing@gmail.com">solasmmarketing@gmail.com</a>
+  </div>
+</noscript>
+
+<script>
+/* =====================================================================
+   ВСЁ, ЧТО МОЖНО МЕНЯТЬ, ЛЕЖИТ В ЭТОМ БЛОКЕ: ссылки, почта и тексты.
+   Меняйте только то, что стоит внутри кавычек. Сами кавычки, запятые
+   и скобки оставляйте на месте.
+   ===================================================================== */
+
+/* Общие ссылки для обеих языковых версий */
+const LINKS = {
+  instagram: "https://www.instagram.com/sola.digital/",
+  direct:    "https://ig.me/m/sola.digital",
+  telegram:  "",                               // вставьте ссылку на канал, когда он заработает
+  showTelegram: false,                         // и замените false на true
+  email:     "solasmmarketing@gmail.com"
+};
+
+const CONTENT = {
+  /* ---------- русская версия ---------- */
+  ru: {
+    pageTitle: "Sola Digital · Маркетинг, который считается",
+    kicker: "[ Студия маркетинга ]",
+    title: ["Маркетинг, который ", "считается"],   // второе слово выделено бордо
+    lead: "Собираем продвижение в одну систему: от того, как выглядит профиль, до того, откуда пришёл каждый клиент.",
+    checkLabel: ["Проверка · 01", "4 вопроса"],
+    checkTitle: "Путь клиента от профиля до оплаты",
+    checkText: "Ответьте на четыре вопроса, и станет видно, где в пути клиента слабые места. Это займёт около минуты.",
+    checkBtn: "Начать проверку",
+    nodes: ["Источник", "Ответ", "Запись", "Оплата"],
+    questions: [
+      "Вы знаете, откуда пришёл каждый новый клиент за прошлый месяц?",
+      "Если клиент напишет вам в 22:40, он получит ответ в тот же вечер?",
+      "Из вашего профиля можно записаться или забронировать за один шаг, без переписки?",
+      "Вы видите в одном месте, сколько заявок за месяц дошло до оплаты?"
+    ],
+    options: ["Да", "Отчасти", "Нет"],
+    qCount: n => "Вопрос " + n + " из 4",
+    back: "← Назад",
+    resultLabel: "Результат",
+    resultAll: ["Путь клиента виден ", "целиком"],
+    resultAllText: "По вашим ответам клиент проходит от первого взгляда до оплаты без потерь, и это видно в цифрах. Если захочется сверить картину со взглядом со стороны, пришлите нам ссылку на профиль.",
+    resultSome: n => ["Слабых мест в пути клиента: ", n + " из 4"],
+    weak: [
+      "Когда источник клиента неизвестен, трудно понять, какой канал окупается.",
+      "Клиент, который ждёт ответа до утра, за это время успевает написать кому-то ещё.",
+      "Запись через переписку легко откладывается на потом, и часть людей до неё так и не доходит.",
+      "Если заявки и оплаты живут в разных местах, не видно, какая реклама привела деньги."
+    ],
+    resultCta: "Пришлите нам этот результат и ссылку на профиль. Мы посмотрим путь глазами клиента и ответим, с какого шага начать.",
+    sendMain: "Отправить результат в Direct",
+    sendMail: "Отправить на почту",
+    note: "Ответы остаются на вашем телефоне, страница ничего не сохраняет.",
+    again: "Пройти заново",
+    copiedOk: "Результат скопирован, осталось открыть Direct и вставить его в сообщение.",
+    copiedFail: "Скопировать автоматически не получилось. Нажмите на текст ниже, чтобы выделить его, скопируйте и вставьте в сообщение в Direct.",
+    copyHint: "Если текст не вставится, нажмите на него здесь, чтобы выделить и скопировать вручную.",
+    openDirect: "Открыть Direct",
+    msgIntro: "Проверка пути клиента, Sola Digital.",
+    msgProfile: "Мой профиль: ",
+    mailSubject: "Результат проверки пути клиента",
+    socialLabel: "Соцсети",
+    instagramNote: "разборы и карусели",
+    telegramNote: "канал студии",
+    mailLabel: "Почта",
+    quote: "Красиво, когда работает. Спокойно, когда видно почему.",
+    brandLine: "Marketing that adds up"
+  },
+
+  /* ---------- английская версия ---------- */
+  en: {
+    pageTitle: "Sola Digital · Marketing that adds up",
+    kicker: "[ Marketing studio ]",
+    title: ["Marketing that ", "adds up"],
+    lead: "We bring your marketing into one system, from how your profile looks to where each client came from.",
+    checkLabel: ["Check · 01", "4 questions"],
+    checkTitle: "The client path, from profile to payment",
+    checkText: "Answer four questions and you will see where the weak spots on the client path are. It takes about a minute.",
+    checkBtn: "Start the check",
+    nodes: ["Source", "Reply", "Booking", "Payment"],
+    questions: [
+      "Do you know where each new client came from last month?",
+      "If a client writes to you at 10:40 pm, will they get a reply the same evening?",
+      "Can someone book from your profile in one step, without messaging back and forth?",
+      "Can you see in one place how many enquiries turned into payments last month?"
+    ],
+    options: ["Yes", "Partly", "No"],
+    qCount: n => "Question " + n + " of 4",
+    back: "← Back",
+    resultLabel: "Result",
+    resultAll: ["The client path is visible ", "end to end"],
+    resultAllText: "By your answers, a client gets from the first look to payment without drop-offs, and you can see it in numbers. If you would like an outside view, send us a link to your profile.",
+    resultSome: n => ["Weak spots on the client path: ", n + " of 4"],
+    weak: [
+      "When the source of a client is unknown, it is hard to tell which channel pays for itself.",
+      "A client who waits until morning for a reply has time to write to someone else.",
+      "Booking through messages is easy to put off, and some people never get to it.",
+      "When enquiries and payments live in different places, you cannot see which ad brought the money."
+    ],
+    resultCta: "Send us this result and a link to your profile. We will look at the path through a client's eyes and tell you which step to start with.",
+    sendMain: "Send the result in Direct",
+    sendMail: "Send by email",
+    note: "Your answers stay on your phone, and this page stores nothing.",
+    again: "Start again",
+    copiedOk: "Result copied, now open Direct and paste it into your message.",
+    copiedFail: "Automatic copying did not work. Tap the text below to select it, copy it and paste it into your Direct message.",
+    copyHint: "If the text does not paste, tap it here to select and copy it by hand.",
+    openDirect: "Open Direct",
+    msgIntro: "Client path check, Sola Digital.",
+    msgProfile: "My profile: ",
+    mailSubject: "Client path check result",
+    socialLabel: "Social",
+    instagramNote: "in Russian",
+    telegramNote: "in Russian",
+    mailLabel: "Email",
+    quote: "Beautiful when it works. Calm when you can see why.",
+    brandLine: "Marketing that adds up"
+  }
+};
+
+/* =====================================================================
+   НИЖЕ КОД СТРАНИЦЫ. Его менять не нужно.
+   ===================================================================== */
+const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ru";
+const T = CONTENT[lang];
+document.documentElement.lang = lang;
+document.title = T.pageTitle;
+const app = document.getElementById("app");
+let answers = [];
+
+const masthead = () => `
+  <header class="masthead">
+    <a class="logo" href="${lang === "en" ? "?lang=en" : "./"}">Sola Digital</a>
+    <nav class="lang caps" aria-label="Language">
+      <a class="${lang === "ru" ? "on" : ""}" href="./">RU</a> ·
+      <a class="${lang === "en" ? "on" : ""}" href="?lang=en">EN</a>
+    </nav>
+  </header>`;
+const path = states => `<div class="path" aria-hidden="true">${T.nodes.map((n, i) => `<div class="node ${states[i] || ""}"><i></i>${n}</div>`).join("")}</div>`;
+const mailto = (body) => "mailto:" + LINKS.email + (body ? "?subject=" + encodeURIComponent(T.mailSubject) + "&body=" + encodeURIComponent(body) : "");
+
+function home() {
+  const socials = [{ name: "Instagram", note: T.instagramNote, url: LINKS.instagram }];
+  if (LINKS.showTelegram && LINKS.telegram) socials.push({ name: "Telegram", note: T.telegramNote, url: LINKS.telegram });
+  app.innerHTML = `
+  ${masthead()}
+  <section class="hero">
+    <div class="caps">${T.kicker}</div>
+    <h1>${T.title[0]}<em>${T.title[1]}</em></h1>
+    <p>${T.lead}</p>
+  </section>
+  <section class="check">
+    <div class="check-top caps"><span>${T.checkLabel[0]}</span><span>${T.checkLabel[1]}</span></div>
+    <h2>${T.checkTitle}</h2>
+    <p>${T.checkText}</p>
+    ${path([])}
+    <button class="btn" id="start"><span>${T.checkBtn}</span><span>→</span></button>
+  </section>
+  <section class="block">
+    <div class="caps">${T.socialLabel}</div>
+    <div class="links">${socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener"><b>${s.name}</b><span class="caps">${s.note} ↗</span></a>`).join("")}</div>
+  </section>
+  <section class="block">
+    <div class="caps">${T.mailLabel}</div>
+    <a class="mail" href="${mailto()}">${LINKS.email}</a>
+  </section>
+  <footer class="foot">
+    <q>${T.quote}</q>
+    <div class="caps">${T.brandLine}</div>
+  </footer>`;
+  document.getElementById("start").onclick = () => { answers = []; question(0); };
+  window.scrollTo(0, 0);
+}
+
+function question(i) {
+  const st = T.nodes.map((_, k) => k < i ? "yes" : k === i ? "now" : "");
+  app.innerHTML = `${masthead()}
+  <section class="stage">
+    ${path(st)}
+    <div class="caps q-count">${T.qCount(i + 1)}</div>
+    <div class="q-text">${T.questions[i]}</div>
+    <div class="opts">${T.options.map((o, k) => `<button class="opt" data-k="${k}">${o}<span>→</span></button>`).join("")}</div>
+    <button class="caps back" id="back">${T.back}</button>
+  </section>`;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    answers[i] = +b.dataset.k;
+    i < 3 ? question(i + 1) : result();
+  });
+  document.getElementById("back").onclick = () => i ? question(i - 1) : home();
+  window.scrollTo(0, 0);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+function selectAll(el) {
+  const r = document.createRange(); r.selectNodeContents(el);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+
+function result() {
+  const cls = ["yes", "part", "no"];
+  const weakIdx = answers.map((a, i) => a ? i : -1).filter(i => i >= 0);
+  const n = weakIdx.length;
+  const title = n ? T.resultSome(n) : T.resultAll;
+  const message = T.msgIntro + "\n" + T.nodes.map((nd, i) => nd + ": " + T.options[answers[i]].toLowerCase()).join("\n") + "\n" + T.msgProfile;
+  app.innerHTML = `${masthead()}
+  <section class="stage">
+    <div class="caps">${T.resultLabel}</div>
+    <div class="r-title">${title[0]}<em>${title[1]}</em></div>
+    ${path(answers.map(a => cls[a]))}
+    ${n ? `<div class="weak">${weakIdx.map(i => `<div><span class="caps">${T.nodes[i]} · ${T.options[answers[i]].toLowerCase()}</span><p>${T.weak[i]}</p></div>`).join("")}</div>` : ""}
+    <p class="r-cta">${n ? T.resultCta : T.resultAllText}</p>
+    <button class="btn" id="send"><span>${T.sendMain}</span><span>→</span></button>
+    <a class="btn ghost" href="${mailto(message)}"><span>${T.sendMail}</span><span>→</span></a>
+    <p class="note">${T.note}</p>
+    <button class="caps back" id="again">${T.again}</button>
+  </section>`;
+  document.getElementById("send").onclick = () => {
+    copyText(message).then(ok => {
+      const box = document.createElement("div");
+      box.className = "sendbox";
+      box.innerHTML = `<p class="sendbox-lead" role="status">${ok ? T.copiedOk : T.copiedFail}</p>
+        <pre class="msg" id="msg"></pre>
+        ${ok ? `<p class="note">${T.copyHint}</p>` : ""}
+        <a class="btn" href="${LINKS.direct}"><span>${T.openDirect}</span><span>→</span></a>`;
+      document.getElementById("send").replaceWith(box);
+      const msg = document.getElementById("msg");
+      msg.textContent = message;
+      msg.onclick = () => selectAll(msg);
+      box.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  };
+  document.getElementById("again").onclick = home;
+  window.scrollTo(0, 0);
+}
+
+home();
+</script>
+</body>
+</html>
